@@ -59,12 +59,27 @@ def split_documents(documents,chunk_size=800,chunk_overlap=0):
     
     return chunks
 
+def create_vector_store(chunks, persist_directory="db/chroma_db"):
+    print("Creating embeddings and storing in ChromaDB...")
 
+    embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
+
+    print("---- Creating vector store----")
+    vectorstore = Chroma.from_documents(
+        documents=chunks,
+        embedding=embedding_model,
+        persist_directory=persist_directory,
+        collection_metadata={"hnsw:space":"cosine"}
+    )
+    print("----Finished creating vector store----")
+    print(f"Vector store created ans stored to {persist_directory}")
+    return vectorstore
 
 def main():
     print("Main Function")
     documents = load_docs(docs_path="docs")
     chunks = split_documents(documents)
+    vectorstore = create_vector_store(chunks)
 
 if __name__ == "__main__":
     main()
