@@ -62,7 +62,7 @@ def split_documents(documents,chunk_size=800,chunk_overlap=0):
 def create_vector_store(chunks, persist_directory="db/chroma_db"):
     print("Creating embeddings and storing in ChromaDB...")
 
-    embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
+    embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
     print("---- Creating vector store----")
     vectorstore = Chroma.from_documents(
